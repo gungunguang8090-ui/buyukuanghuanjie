@@ -108,5 +108,12 @@ $('full').onclick = async () => {
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { $('stage').classList.remove('big'); $('full').textContent = '全屏' } })
 document.querySelectorAll('[data-play]').forEach(b => { b.onclick = () => { toStage(); if (!game.running) play() } })
 document.querySelectorAll('[data-sea]').forEach(b => { b.onclick = () => { game.stop(); choose(+b.dataset.sea); toStage(); play() } })
+// 首屏的小鱼：等页面全部显示完再加载，不抢首屏速度；手机只放两条
+function swim() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const fish = ['clown', 'tang', 'butterfly', 'clown']
+  $('swim').innerHTML = fish.slice(0, innerWidth < 700 ? 2 : 4).map(id => `<span><img src="${path(id)}" alt=""></span>`).join('')
+}
+if (document.readyState === 'complete') swim(); else addEventListener('load', swim)
 choose(0)
 drawDex()
