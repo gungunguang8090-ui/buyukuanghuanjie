@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>捕鱼狂欢节官网 - 打开网页就能玩的捕鱼游戏</title>
+<meta name="description" content="捕鱼狂欢节是一款免费的网页捕鱼小游戏，不用下载和注册。三片海域、三条鱼王、三门炮台，两分钟一局，附鱼类图鉴和打鱼王攻略。">
+<link rel="canonical" href="https://buyukuanghuanjie.cn/">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/huanjie.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:title" content="捕鱼狂欢节">
+<meta property="og:description" content="三片海域、三条鱼王，两分钟一局的网页捕鱼游戏。">
+<meta property="og:image" content="https://buyukuanghuanjie.cn/img/hero.webp">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">捕鱼狂欢节</a>
+  <nav aria-label="主导航"><a href="#seas">海域</a><a href="#fish">图鉴</a><a href="#arms">炮台</a><a href="#guide">攻略</a><a href="#faq">问答</a></nav>
+  <button class="btn small" data-play>开始游戏</button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="art" src="img/hero.webp" alt="赤金狮龙冲出珊瑚拱门，红金炮台撒出发光的渔网" width="1536" height="1024" fetchpriority="high">
+  <div class="intro">
+    <h1>捕鱼狂欢节</h1>
+    <p class="lead">海底挂起了灯笼，鱼王也来赴宴。两分钟一局，打开网页就能下网。</p>
+    <div class="acts"><button class="btn" data-play>立即开玩</button><a class="btn ghost" href="#guide">先看攻略</a></div>
+    <p class="facts">免费，不用下载，不用注册，手机和电脑都能玩</p>
+  </div>
+</section>
+
+<section class="play" id="play" aria-label="游戏区">
+  <div class="stage" id="stage">
+    <canvas id="sea" tabindex="0" aria-label="捕鱼游戏画面，移动指针瞄准，按住开炮"></canvas>
+    <div class="hud" id="hud" hidden>
+      <div class="purse"><i class="coin"></i><b id="coin">100</b></div>
+      <div class="boss"><span id="kname"></span><div class="bar"><i id="kbar"></i></div></div>
+      <div class="clock"><b id="left">120</b><span>秒</span></div>
+      <div class="tools"><button id="pause" aria-label="暂停">暂停</button><button id="sound" aria-pressed="false">声音关</button><button id="full">全屏</button></div>
+      <div class="skills" id="skills"></div>
+      <div class="guns" id="guns"></div>
+    </div>
+    <div class="cover" id="cover">
+      <div class="panel">
+        <p class="rank" id="rank" hidden></p>
+        <h2 id="ct">选一片海，下网</h2>
+        <p id="cp">从灯笼珊瑚湾开始，打到鱼王再往深处走。</p>
+        <div class="pick" id="pick" role="radiogroup" aria-label="选择海域"></div>
+        <button class="btn" id="go">开始这一局</button>
+        <p class="best" id="best"></p>
+      </div>
+    </div>
+  </div>
+  <p class="keys">鼠标或手指瞄准，按住连发。<span>键盘：左右键转炮口，空格开炮，1 2 3 换炮，Q W E 放技能，P 暂停。</span></p>
+</section>
+
+<section class="band" id="seas">
+  <h2>三片海域，三条鱼王</h2>
+  <p class="sub">每片海的鱼群不同，守在里面的鱼王也不同。血越厚，奖得越多。</p>
+  <div class="seas" id="seaList">
+    <article><img class="view" src="img/bg1.webp" alt="挂满灯笼的珊瑚湾" loading="lazy" width="1536" height="1024"><img class="king" src="img/king1.webp" alt="鱼王翡翠宝龟" loading="lazy"><div><h3>灯笼珊瑚湾</h3><p>水面最亮，鱼最好认。翡翠宝龟背着一壳金币慢慢走，第一次打鱼王就来这里。</p><button class="link" data-sea="0">进这片海</button></div></article>
+    <article><img class="view" src="img/bg2.webp" alt="沉在海底的旋转木马和摩天轮" loading="lazy" width="1536" height="1024"><img class="king" src="img/king2.webp" alt="鱼王赤金狮龙" loading="lazy"><div><h3>沉没游乐场</h3><p>旋转木马还亮着灯。赤金狮龙掉到半血会突然提速，留一个冰冻技能给它。</p><button class="link" data-sea="1">进这片海</button></div></article>
+    <article><img class="view" src="img/bg3.webp" alt="深海里灯火通明的龙宫" loading="lazy" width="1536" height="1024"><img class="king" src="img/king3.webp" alt="鱼王冰晶海龙" loading="lazy"><div><h3>夜宴龙宫</h3><p>全场最暗，大鱼最多。三条鱼王里，冰晶海龙血最厚、游得也最快，鱼潮里攒不够金币就拿不下它。</p><button class="link" data-sea="2">进这片海</button></div></article>
+  </div>
+</section>
+
+<section class="band deep" id="fish">
+  <h2>鱼类图鉴</h2>
+  <p class="sub">捕到过的会打上标记。<b id="found"></b></p>
+  <div class="dex" id="dex"></div>
+  <div class="dex royal" id="kings"></div>
+</section>
+
+<section class="band" id="arms">
+  <h2>炮台和技能</h2>
+  <div class="arms">
+    <div class="cannons">
+      <figure><img src="img/gun1.webp" alt="一级炮台，红漆单管" loading="lazy"><figcaption><h3>一级炮</h3><p>一发 1 金币，网最小。打小丑鱼和蝴蝶鱼用它，最省。</p></figcaption></figure>
+      <figure><img src="img/gun2.webp" alt="二级炮台，盘龙双管" loading="lazy"><figcaption><h3>二级炮</h3><p>一发 2 金币，伤害翻倍。海龟、龙虾这类血厚的鱼交给它。</p></figcaption></figure>
+      <figure><img src="img/gun3.webp" alt="三级炮台，狮首巨炮" loading="lazy"><figcaption><h3>三级炮</h3><p>一发 3 金币，网口最大。鱼潮和鱼王来了再换上。</p></figcaption></figure>
+    </div>
+    <dl class="powers">
+      <div><dt>冰冻</dt><dd>4 秒内所有鱼停住不动，冷却 22 秒。</dd></div>
+      <div><dt>锁定</dt><dd>6 秒内炮口自动跟着最值钱的那条鱼，冷却 26 秒。</dd></div>
+      <div><dt>灯笼雷</dt><dd>全屏每条鱼都掉 5 点血，冷却 32 秒。技能都不花金币。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band deep" id="guide">
+  <h2>打鱼王攻略</h2>
+  <div class="guide">
+    <article><h3>开局：用一级炮攒金币</h3><p>开局有 100 枚金币，前十秒没有鱼王，先盯成队的小丑鱼和蝴蝶鱼。一炮瞄在队伍中间，网张开能罩住两三条，花 1 枚能赚回 4 到 6 枚。别用三级炮打小鱼，那是亏的。</p></article>
+    <article><h3>瞄准：打鱼头前面</h3><p>炮弹飞到需要时间，横着游的鱼要提前半个身位。河豚和灯笼水母游得慢，适合练手；鬼头刀和剑鱼太快，等锁定技能好了再打。</p></article>
+    <article><h3>连中：两秒内接着捕</h3><p>两秒左右再捕到一条就算连中，从第三条开始每条多给 1 到 3 枚。小鱼多的时候连中最容易，别为了一条大鱼断掉。</p></article>
+    <article><h3>鱼潮：一局两次，换大炮</h3><p>还剩 84 秒和 40 秒时，鱼群会从一侧涌进来。这时候换三级炮，对着鱼最密的地方按住不放，再接一个灯笼雷，是一局里赚金币最快的时候。</p></article>
+    <article><h3>鱼王：掉到半血再放技能</h3><p>鱼王不会逃走，不用一露面就把金币打光。先磨到半血，它提速以后放冰冻，趁它停住用三级炮打身子中段。剩余时间越多，评级越高。</p></article>
+    <article><h3>金币见底怎么办</h3><p>金币打光时会自动补给 40 枚，一局只有一次。拿到以后换回一级炮，先打一队小鱼回本，再去碰鱼王。</p></article>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <h2>常见问题</h2>
+  <div class="faq">
+    <details open><summary>捕鱼狂欢节要下载吗？</summary><p>不用。它是网页游戏，浏览器打开就能玩，也没有安装包。看到同名的下载链接，请不要点。</p></details>
+    <details><summary>要花钱吗？金币能不能换钱？</summary><p>全程免费，没有充值入口。金币只是这一局的分数，不能提现，也不能兑换任何东西。</p></details>
+    <details><summary>手机上能玩吗？</summary><p>能。竖屏可以直接玩，点「全屏」再把手机横过来，画面会更宽。</p></details>
+    <details><summary>成绩和图鉴会保存吗？</summary><p>会存在你自己的浏览器里，不会上传。换设备或清除浏览数据以后要重新来过。</p></details>
+    <details><summary>怎么拿到 S 评级？</summary><p>捕到鱼王，并且还剩 50 秒以上。剩 25 秒以上是 A，压线捕到是 B，没捕到是 C。</p></details>
+    <details><summary>源码能看吗？</summary><p>能，按 MIT 协议公开在 <a href="https://github.com/gungunguang8090-ui/buyukuanghuanjie" rel="noopener">GitHub 仓库</a>，鱼的血量、金币和游速都写在一个文件里，改起来很方便。</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="brand">捕鱼狂欢节</p>
+  <p>适度游戏，注意休息。本站没有充值、提现和下载服务。</p>
+</footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
