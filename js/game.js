@@ -99,7 +99,7 @@ export class Game {
 
   tideCome() {
     this.tide++
-    this.say('鱼潮来了', '换大炮，一网多打几条')
+    this.say('鱼潮来了', '左一网，右一网，换大炮捞个爽')
     this.tone(220, 660, 0.7, 'triangle', 0.1)
     const dir = this.tide % 2 ? 1 : -1, [a, b] = this.sea.school
     for (let i = 0; i < 26; i++) {
@@ -196,7 +196,7 @@ export class Game {
     if (big && !calm) this.shake = k.king ? 1 : 0.4
     this.tone(700, 1250, 0.16)
     if (big) this.tone(180, 60, 0.5, 'sawtooth', 0.1)
-    if (k.king) { this.won = true; this.king = null; this.say(`捕到${k.name}`, '狂欢时刻') }
+    if (k.king) { this.won = true; this.king = null; this.say(`捕到${k.name}`, '一网，一网，又一网，鱼王见你都发慌') }
     this.on.caught(f.id)
   }
 

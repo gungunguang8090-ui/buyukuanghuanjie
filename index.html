@@ -16,7 +16,7 @@
 <body>
 <header class="top">
   <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">捕鱼狂欢节</a>
-  <nav aria-label="主导航"><a href="#seas">海域</a><a href="#fish">图鉴</a><a href="#arms">炮台</a><a href="#guide">攻略</a><a href="#faq">问答</a></nav>
+  <nav aria-label="主导航"><a href="#seas">海域</a><a href="#fish">图鉴</a><a href="#arms">炮台</a><a href="#guide">攻略</a><a href="#shout">口号</a><a href="#faq">问答</a></nav>
   <button class="btn small" data-play>开始游戏</button>
 </header>
 
@@ -25,6 +25,7 @@
   <img class="art" src="img/hero.webp" alt="赤金狮龙冲出珊瑚拱门，红金炮台撒出发光的渔网" width="1536" height="1024" fetchpriority="high">
   <div class="intro">
     <h1>捕鱼狂欢节</h1>
+    <p class="slogan">狂欢不停歇！</p>
     <p class="lead">海底挂起了灯笼，鱼王也来赴宴。两分钟一局，打开网页就能下网。</p>
     <div class="acts"><button class="btn" data-play>立即开玩</button><a class="btn ghost" href="#guide">先看攻略</a></div>
     <p class="facts">免费，不用下载，不用注册，手机和电脑都能玩</p>
@@ -48,7 +49,7 @@
         <h2 id="ct">选一片海，下网</h2>
         <p id="cp">从灯笼珊瑚湾开始，打到鱼王再往深处走。</p>
         <div class="pick" id="pick" role="radiogroup" aria-label="选择海域"></div>
-        <button class="btn" id="go">开始这一局</button>
+        <div class="acts"><button class="btn" id="go">开始这一局</button><button class="btn ghost" id="share" hidden>复制战绩</button></div>
         <p class="best" id="best"></p>
       </div>
     </div>
@@ -101,6 +102,19 @@
   </div>
 </section>
 
+<section class="shout" id="shout">
+  <h2>跟着喊，更带劲</h2>
+  <p>点一句就能复制，发给朋友一起来捞。<span id="copied" role="status"></span></p>
+  <ul>
+    <li><button>捕鱼狂欢节，狂欢不停歇！</button></li>
+    <li><button>一网，一网，又一网，鱼王见我都发慌！</button></li>
+    <li><button>左一网，右一网，中间捞个大鱼王！</button></li>
+    <li><button>鱼在跑，我在捞，再来一局就睡觉！</button></li>
+    <li><button>别人上班我摸鱼，我摸的是大鲨鱼！</button></li>
+    <li><button>不用下，不用装，打开就能捕鱼王！</button></li>
+  </ul>
+</section>
+
 <section class="band" id="faq">
   <h2>常见问题</h2>
   <div class="faq">
@@ -109,7 +123,7 @@
     <details><summary>手机上能玩吗？</summary><p>能。竖屏可以直接玩，点「全屏」再把手机横过来，画面会更宽。</p></details>
     <details><summary>成绩和图鉴会保存吗？</summary><p>会存在你自己的浏览器里，不会上传。换设备或清除浏览数据以后要重新来过。</p></details>
     <details><summary>怎么拿到 S 评级？</summary><p>捕到鱼王，并且还剩 50 秒以上。剩 25 秒以上是 A，压线捕到是 B，没捕到是 C。</p></details>
-    <details><summary>源码能看吗？</summary><p>能，按 MIT 协议公开在 <a href="https://github.com/gungunguang8090-ui/buyukuanghuanjie" rel="noopener">GitHub 仓库</a>，鱼的血量、金币和游速都写在一个文件里，改起来很方便。</p></details>
+    <details><summary>源码能看吗？</summary><p>能，代码按 MIT 协议公开在 <a href="https://github.com/gungunguang8090-ui/buyukuanghuanjie" rel="noopener">GitHub 仓库</a>，鱼的血量、金币和游速都写在一个文件里，改起来很方便。</p></details>
   </div>
 </section>
 </main>

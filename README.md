@@ -1,6 +1,8 @@
 # 捕鱼狂欢节
 
-打开网页就能玩的捕鱼小游戏。原生 JavaScript 加 Canvas 2D，没有依赖，不用构建。
+**捕鱼狂欢节，狂欢不停歇！** 打开网页就能玩的捕鱼小游戏。原生 JavaScript 加 Canvas 2D，没有依赖，不用构建。
+
+**在线试玩：<https://buyukuanghuanjie.cn/>**
 
 ![游戏主视觉](img/hero.webp)
 
@@ -45,4 +47,4 @@ python3 -m http.server 8000
 
 ## 协议
 
-代码和图片用 [MIT](LICENSE)，图片由 AI 生成。标题字体是[得意黑](https://github.com/atelier-anchor/smiley-sans)的子集，用 SIL OFL 1.1，见 `fonts/OFL.txt`。
+代码用 [MIT](LICENSE)，随便用、随便改。`img/` 里的图片和「捕鱼狂欢节」名称不在 MIT 范围内，只供本项目使用；做自己的版本请换成自己的图。标题字体是[得意黑](https://github.com/atelier-anchor/smiley-sans)的子集，用 SIL OFL 1.1，见 `fonts/OFL.txt`。

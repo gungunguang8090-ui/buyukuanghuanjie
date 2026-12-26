@@ -10,7 +10,8 @@ const store = {
 }
 const found = new Set(store.get('found', []))
 const best = store.get('best', {})
-let sea = 0
+const home = 'https://buyukuanghuanjie.cn/'
+let sea = 0, report = ''
 
 const game = new Game($('sea'), path, {
   pick: n => $('guns').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === n)),
@@ -31,6 +32,9 @@ const game = new Game($('sea'), path, {
     $('ct').textContent = r.won ? `捕到${king}` : `${king}溜了`
     $('cp').textContent = `${r.won ? `还剩 ${r.left} 秒，` : ''}手里 ${r.coin} 枚金币，捕到 ${r.count} 条鱼，最高连中 ${r.combo} 次。`
     $('go').textContent = '再来一局'
+    report = r.won ? `我在捕鱼狂欢节捕到了${king}，评级 ${r.rank}，${r.score} 分！鱼王见我都发慌，你来试试：` : `我在捕鱼狂欢节捞了 ${r.count} 条鱼，${r.score} 分，差一点就拿下${king}！你来试试：`
+    $('share').hidden = false
+    $('share').textContent = '复制战绩'
     $('cover').hidden = false
     choose(sea)
     if (r.score > old) $('best').textContent = `新纪录 ${r.score} 分`
@@ -61,6 +65,18 @@ async function play() {
   $('sea').focus({ preventScroll: true })
 }
 
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true } catch { /* 旧浏览器走下面的老办法 */ }
+  const box = document.createElement('textarea')
+  box.value = text
+  box.style.cssText = 'position:fixed;opacity:0'
+  document.body.append(box)
+  box.select()
+  const ok = document.execCommand('copy')
+  box.remove()
+  return ok
+}
+
 function toStage() { $('play').scrollIntoView({ block: 'start' }) }
 
 function drawDex() {
@@ -79,6 +95,8 @@ $('guns').querySelectorAll('button').forEach((b, i) => { b.onclick = () => game.
 $('skills').innerHTML = Object.entries(SKILLS).map(([id, s]) => `<button data-id="${id}">${s.name}<kbd>${s.key.toUpperCase()}</kbd></button>`).join('')
 for (const b of $('skills').children) b.onclick = () => game.skill(b.dataset.id)
 $('go').onclick = play
+$('share').onclick = async () => { $('share').textContent = await copy(report + home) ? '已复制' : '复制失败' }
+document.querySelectorAll('#shout button').forEach(b => { b.onclick = async () => { $('copied').textContent = await copy(`${b.textContent} ${home}`) ? '已复制，去粘贴吧' : '没复制上，长按文字手动复制' } })
 $('pause').onclick = () => game.pause()
 $('sound').onclick = () => { const on = game.toggleSound(); $('sound').textContent = on ? '声音开' : '声音关'; $('sound').setAttribute('aria-pressed', on) }
 $('full').onclick = async () => {
