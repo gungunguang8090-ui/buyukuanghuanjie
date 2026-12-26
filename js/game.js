@@ -125,7 +125,7 @@ export class Game {
 
   // 换到狙击炮要等它装填，不能靠来回换炮跳过冷却
   pick(n) {
-    if (GUNS[n].snipe && this.gun !== n && this.running) this.cool = this.loading = Math.max(this.cool, 0.5)
+    if (GUNS[n].snipe && this.gun !== n && this.running) this.cool = this.loading = Math.max(this.cool, 0.3)
     this.gun = n
     this.on.pick(n)
   }
@@ -179,8 +179,9 @@ export class Game {
 
   hit(s, target) {
     const gun = GUNS[s.gun], r = gun.net * this.Z, head = this.isHead(target, s.x)
-    s.gone = true
-    this.landed++
+    // 狙击炮穿透：一发打中线上所有鱼，每条只算一次，命中率也只算一次
+    if (gun.snipe) (s.passed ??= new Set()).add(target); else s.gone = true
+    if (!s.landed) { s.landed = true; this.landed++ }
     this.marks.push({ x: s.x, y: s.y, t: 0.28, head })
     if (head) {
       this.heads++
@@ -287,7 +288,7 @@ export class Game {
     for (const s of this.shots) for (let n = Math.ceil(GUNS[s.gun].speed * d / 7), v = GUNS[s.gun].speed * Math.max(this.Z, 0.75) * d / n; n > 0 && !s.gone; n--) {
       s.x += Math.cos(s.a) * v
       s.y += Math.sin(s.a) * v
-      const f = this.fish.find(f => f.dying == null && this.near(f, s.x, s.y, 3))
+      const f = this.fish.find(f => f.dying == null && !s.passed?.has(f) && this.near(f, s.x, s.y, 3))
       if (f) this.hit(s, f)
     }
     this.shots = this.shots.filter(s => !s.gone && s.y > -30 && s.x > -30 && s.x < this.W + 30)

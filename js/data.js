@@ -31,12 +31,12 @@ export const SEAS = [
     pool: [['goldfish', 4], ['lionfish', 3], ['lobster', 4], ['octopus', 3], ['mahi', 3], ['sword', 2], ['hammer', 2]] }
 ]
 
-// snipe：只打中一条鱼，带瞄准线
+// snipe：穿透，瞄准线上的鱼全打中；没有网，带瞄准线
 export const GUNS = [
   { img: 'gun1', name: '一级炮', cost: 1, damage: 1, reload: 0.16, speed: 820, net: 48, color: '#ffd27a' },
   { img: 'gun2', name: '二级炮', cost: 2, damage: 2, reload: 0.16, speed: 820, net: 70, color: '#ff9a5a' },
   { img: 'gun3', name: '三级炮', cost: 3, damage: 3, reload: 0.16, speed: 820, net: 98, color: '#7ff0e0' },
-  { img: 'gun4', name: '狙击炮', cost: 8, damage: 20, reload: 1.1, speed: 2400, net: 20, color: '#ff5a45', snipe: true }
+  { img: 'gun4', name: '狙击炮', cost: 10, damage: 20, reload: 0.6, speed: 2400, net: 20, color: '#ff5a45', snipe: true }
 ]
 
 // 技能不花金币，只有冷却时间（秒）
