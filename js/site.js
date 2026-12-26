@@ -30,9 +30,11 @@ const game = new Game($('sea'), path, {
     $('rank').textContent = r.rank
     $('rank').hidden = false
     $('ct').textContent = r.won ? `捕到${king}` : `${king}溜了`
-    $('cp').textContent = `${r.won ? `还剩 ${r.left} 秒，` : ''}手里 ${r.coin} 枚金币，捕到 ${r.count} 条鱼，最高连中 ${r.combo} 次。`
+    $('cp').textContent = `${honor(r)}${r.won ? `，还剩 ${r.left} 秒` : ''}，捕到 ${r.count} 条鱼，手里 ${r.coin} 枚金币。`
+    $('stats').innerHTML = [['命中率', r.aim + '%'], ['爆头', r.heads], ['狙杀', r.snipes], ['最高连中', r.combo]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')
+    $('stats').hidden = false
     $('go').textContent = '再来一局'
-    report = r.won ? `我在捕鱼狂欢节捕到了${king}，评级 ${r.rank}，${r.score} 分！鱼王见我都发慌，你来试试：` : `我在捕鱼狂欢节捞了 ${r.count} 条鱼，${r.score} 分，差一点就拿下${king}！你来试试：`
+    report = r.won ? `我在捕鱼狂欢节捕到了${king}，爆头 ${r.heads} 次，评级 ${r.rank}，${r.score} 分！鱼王见我都发慌，你来试试：` : `我在捕鱼狂欢节捞了 ${r.count} 条鱼，爆头 ${r.heads} 次，${r.score} 分，差一点就拿下${king}！你来试试：`
     $('share').hidden = false
     $('share').textContent = '复制战绩'
     $('cover').hidden = false
@@ -42,13 +44,23 @@ const game = new Game($('sea'), path, {
   }
 })
 
+// 按枪法给个称号
+function honor(r) {
+  if (r.snipes >= 8 && r.headRate >= 40) return '海底狙神'
+  if (r.heads >= 15 && r.headRate >= 35) return '爆头专家'
+  if (r.snipes >= 5) return '冷面狙手'
+  if (r.aim >= 80) return '百发百中'
+  if (r.combo >= 25) return '连捞不停'
+  return '下网新兵'
+}
+
 function put(id, v) { if ($(id).textContent !== String(v)) $(id).textContent = v }
 
 function choose(n) {
   sea = n
   $('pick').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', i === n))
   const top = best[SEAS[n].id]
-  $('best').textContent = top ? `这片海的最好成绩 ${top} 分` : '分数 = 金币，捕到鱼王后每剩 1 秒加 5 分'
+  $('best').textContent = top ? `这片海的最好成绩 ${top} 分` : '分数 = 金币 + 爆头 × 2，捕到鱼王后每剩 1 秒加 10 分'
   if (!game.running) $('stage').style.backgroundImage = `url(${path(SEAS[n].bg)})`
 }
 
@@ -90,7 +102,7 @@ function drawDex() {
 
 $('pick').innerHTML = SEAS.map(s => `<button role="radio"><img src="${path(s.bg)}" alt="">${s.name}<small>${s.level}，${FISH[s.king].name}</small></button>`).join('')
 $('pick').querySelectorAll('button').forEach((b, i) => { b.onclick = () => choose(i) })
-$('guns').innerHTML = GUNS.map((g, i) => `<button aria-label="${i + 1} 级炮，一发 ${g.cost} 金币"><img src="${path(g.img)}" alt="">${g.cost} 金币</button>`).join('')
+$('guns').innerHTML = GUNS.map((g, i) => `<button aria-label="${g.name}，一发 ${g.cost} 金币"><img src="${path(g.img)}" alt="">${g.snipe ? '<i>狙</i>' : ''}${g.cost} 金币</button>`).join('')
 $('guns').querySelectorAll('button').forEach((b, i) => { b.onclick = () => game.pick(i) })
 $('skills').innerHTML = Object.entries(SKILLS).map(([id, s]) => `<button data-id="${id}">${s.name}<kbd>${s.key.toUpperCase()}</kbd></button>`).join('')
 for (const b of $('skills').children) b.onclick = () => game.skill(b.dataset.id)

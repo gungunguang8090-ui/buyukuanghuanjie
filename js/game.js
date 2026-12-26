@@ -1,5 +1,5 @@
 // 捕鱼狂欢节：画布小游戏本体。页面上的按钮和文字由 site.js 负责，两边用 Game 的方法和回调沟通。
-import { FISH, SEAS, GUNS, SKILLS, RULES } from './data.js'
+import { FISH, HEAD, SEAS, GUNS, SKILLS, RULES } from './data.js'
 
 const TAU = Math.PI * 2
 const rand = (a, b) => a + Math.random() * (b - a)
@@ -41,7 +41,7 @@ export class Game {
     Object.assign(this, {
       sea, fish: [], shots: [], nets: [], words: [], bits: [], coins: [], bubbles: [], coin: RULES.coins, shown: RULES.coins,
       left: RULES.seconds, clock: 0, last: 0, wait: 0, cool: 0, kick: 0, flash: 0, shake: 0, combo: 0, comboLeft: 0, best: 0,
-      count: 0, tide: 0, king: null, won: false, rage: false, supplied: false, hold: false, banner: null, frozen: 0, locked: 0,
+      count: 0, fired: 0, landed: 0, heads: 0, snipes: 0, marks: [], tide: 0, king: null, won: false, rage: false, supplied: false, hold: false, banner: null, frozen: 0, locked: 0,
       ready: { freeze: 0, lock: 0, bomb: 0 }, running: true, paused: false
     })
     this.resize()
@@ -123,20 +123,27 @@ export class Game {
     this.angle = clamp(Math.atan2(Math.min(y, by - 4) - by, x - bx), 0.16 - Math.PI, -0.16)
   }
 
-  pick(n) { this.gun = n; this.on.pick(n) }
+  // 换到狙击炮要等它装填，不能靠来回换炮跳过冷却
+  pick(n) {
+    if (GUNS[n].snipe && this.gun !== n && this.running) this.cool = this.loading = Math.max(this.cool, 0.5)
+    this.gun = n
+    this.on.pick(n)
+  }
 
   fire() {
     if (!this.running || this.paused || this.cool > 0 || this.shots.length > 11) return
     if (this.coin < GUNS[this.gun].cost) {
       if (this.coin < 1) return
-      this.pick(this.coin - 1)
+      this.pick(GUNS.findLastIndex(g => !g.snipe && g.cost <= this.coin))
     }
-    this.coin -= GUNS[this.gun].cost
-    this.cool = 0.16
+    const gun = GUNS[this.gun]
+    this.coin -= gun.cost
+    this.cool = this.loading = gun.reload
+    this.fired++
     this.kick = this.flash = 1
-    const [bx, by] = this.base(), len = 116 * this.Z
+    const [bx, by] = this.base(), len = (gun.snipe ? 138 : 116) * this.Z
     this.shots.push({ x: bx + Math.cos(this.angle) * len, y: by + Math.sin(this.angle) * len, a: this.angle, gun: this.gun })
-    this.tone(280 - this.gun * 55, 70, 0.14, 'triangle', 0.15)
+    if (gun.snipe) { this.tone(900, 50, 0.32, 'sawtooth', 0.13); if (!calm) this.shake = 0.25 } else this.tone(280 - this.gun * 55, 70, 0.14, 'triangle', 0.15)
   }
 
   skill(id) {
@@ -165,19 +172,33 @@ export class Game {
     return Math.hypot(x - f.x - off, y - f.at) < w * 0.14 + r
   }
 
-  hit(s) {
-    const gun = GUNS[s.gun], r = gun.net * this.Z
+  isHead(f, x) {
+    const [a, b] = FISH[f.id].head ?? HEAD, at = (x - f.x) * f.dir / (FISH[f.id].w * this.Z)
+    return at >= a && at <= b
+  }
+
+  hit(s, target) {
+    const gun = GUNS[s.gun], r = gun.net * this.Z, head = this.isHead(target, s.x)
     s.gone = true
+    this.landed++
+    this.marks.push({ x: s.x, y: s.y, t: 0.28, head })
+    if (head) {
+      this.heads++
+      this.words.push({ x: s.x, y: s.y - 26 * this.Z, text: '爆头', t: 0.8, head: true })
+      this.tone(1500, 2100, 0.09, 'square', 0.05)
+    }
     this.nets.push({ x: s.x, y: s.y, r, t: 0.5, life: 0.5, color: gun.color, turn: rand(0, 1) })
     this.burst(s.x, s.y, 12, gun.color, 170)
     this.tone(420, 150, 0.1, 'sine', 0.07)
-    for (const f of this.fish) if (f.dying == null && this.near(f, s.x, s.y, r * 0.72)) this.damage(f, s.gun + 1)
+    for (const f of this.fish) if (f.dying == null && (f === target || !gun.snipe && this.near(f, s.x, s.y, r * 0.72))) this.damage(f, gun.damage * (head && f === target ? RULES.headshot : 1), gun)
   }
 
-  damage(f, n) {
+  damage(f, n, gun) {
     f.hp -= n
     f.hurt = 0.12
-    if (f.hp <= 0) this.kill(f)
+    if (f.hp > 0) return
+    if (gun?.snipe) this.snipes++
+    this.kill(f)
   }
 
   kill(f) {
@@ -236,7 +257,7 @@ export class Game {
     }
     this.moveFish(d); this.moveShots(d); this.moveCoins(d)
     for (const p of this.bits) { p.t -= d; p.x += p.vx * d; p.y += p.vy * d; p.vx *= 0.96; p.vy *= 0.96 }
-    for (const list of ['bits', 'nets', 'words']) { if (list !== 'bits') for (const o of this[list]) o.t -= d; this[list] = this[list].filter(o => o.t > 0) }
+    for (const list of ['bits', 'nets', 'words', 'marks']) { if (list !== 'bits') for (const o of this[list]) o.t -= d; this[list] = this[list].filter(o => o.t > 0) }
     if (this.banner && (this.banner.t -= d) < 0) this.banner = null
     this.shown += (this.coin - this.shown) * Math.min(1, d * 14)
     const quiet = !this.shots.length && !this.coins.length && !this.fish.some(f => f.dying > 0)
@@ -262,11 +283,12 @@ export class Game {
   }
 
   moveShots(d) {
-    const v = 820 * Math.max(this.Z, 0.75) * d / 2
-    for (const s of this.shots) for (let j = 0; j < 2 && !s.gone; j++) {
+    // 每一小步不超过约 7 像素，子弹再快也不会穿过鱼
+    for (const s of this.shots) for (let n = Math.ceil(GUNS[s.gun].speed * d / 7), v = GUNS[s.gun].speed * Math.max(this.Z, 0.75) * d / n; n > 0 && !s.gone; n--) {
       s.x += Math.cos(s.a) * v
       s.y += Math.sin(s.a) * v
-      if (this.fish.some(f => f.dying == null && this.near(f, s.x, s.y, 3))) this.hit(s)
+      const f = this.fish.find(f => f.dying == null && this.near(f, s.x, s.y, 3))
+      if (f) this.hit(s, f)
     }
     this.shots = this.shots.filter(s => !s.gone && s.y > -30 && s.x > -30 && s.x < this.W + 30)
   }
@@ -297,7 +319,7 @@ export class Game {
     const left = Math.max(0, Math.ceil(this.left))
     const rank = !this.won ? 'C' : left >= 50 ? 'S' : left >= 25 ? 'A' : 'B'
     this.tone(this.won ? 520 : 300, this.won ? 1300 : 120, 0.6, 'triangle', 0.12)
-    this.on.over({ won: this.won, rank, left, coin: this.coin, count: this.count, combo: this.best, score: this.coin + (this.won ? left * 5 : 0) })
+    this.on.over({ won: this.won, rank, left, coin: this.coin, count: this.count, combo: this.best, heads: this.heads, snipes: this.snipes, aim: this.fired ? Math.min(100, Math.round(this.landed / this.fired * 100)) : 0, headRate: this.landed ? Math.round(this.heads / this.landed * 100) : 0, score: this.coin + this.heads * RULES.headScore + (this.won ? left * RULES.timeScore : 0) })
   }
 
   /* ---------- 画面 ---------- */
@@ -334,9 +356,11 @@ export class Game {
     g.globalAlpha = 1
     g.globalCompositeOperation = 'source-over'
     if (this.locked > 0) this.drawLock()
+    this.drawSight()
+    this.marks.forEach(m => this.drawMark(m))
     this.drawGun()
     this.coins.forEach(c => c.delay > 0 || this.drawCoin(c))
-    for (const w of this.words) { g.globalAlpha = Math.min(1, w.t * 2); this.write(w.text, w.x, w.y - (1.1 - w.t) * 54, (w.big ? 48 : 26) * Math.max(this.Z, 0.72), '#ffb11f') }
+    for (const w of this.words) { g.globalAlpha = Math.min(1, w.t * 2); this.write(w.text, w.x, w.y - (1.1 - w.t) * 54, (w.big ? 48 : w.head ? 30 : 26) * Math.max(this.Z, 0.72), w.head ? '#ff4a32' : '#ffb11f') }
     g.globalAlpha = 1
     if (this.combo >= 3) this.write(`连中 ${this.combo}`, this.W - 88 * Math.max(this.Z, 0.8), this.H * 0.44, 34 * Math.max(this.Z, 0.72), '#ff7a3b')
     g.restore()
@@ -421,8 +445,34 @@ export class Game {
     g.restore()
   }
 
+  // 准星；狙击炮多一条瞄准线和装填进度
+  drawSight() {
+    const g = this.g, gun = GUNS[this.gun], [bx, by] = this.base(), ready = this.cool <= 0
+    let [x, y] = this.mouse ?? []
+    if (gun.snipe) {
+      const cx = Math.cos(this.angle), cy = Math.sin(this.angle), far = Math.hypot(this.W, this.H)
+      g.strokeStyle = this.shade(bx, by, bx + cx * far, by + cy * far, ready ? '#ff3b24' : '#ff3b2466', '#ff3b2455'); g.lineWidth = 2.5
+      g.beginPath(); g.moveTo(bx + cx * 116 * this.Z, by + cy * 116 * this.Z); g.lineTo(bx + cx * far, by + cy * far); g.stroke()
+    }
+    if (x == null) return
+    const r = gun.snipe ? 24 : 13, gap = gun.snipe ? 7 : 5
+    for (const [w, c] of [[4, '#2a0d0899'], [2, gun.snipe ? '#ff5a45' : '#fff6d2']]) {
+      g.strokeStyle = c; g.lineWidth = w; g.beginPath()
+      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { g.moveTo(x + a * gap, y + b * gap); g.lineTo(x + a * r, y + b * r) }
+      g.stroke()
+      if (gun.snipe) { g.beginPath(); g.arc(x, y, r, -TAU / 4, -TAU / 4 + TAU * (ready ? 1 : 1 - this.cool / this.loading)); g.stroke() }
+    }
+  }
+
+  drawMark(m) {
+    const g = this.g, r = (m.head ? 17 : 11) + (0.28 - m.t) * 30
+    g.globalAlpha = Math.min(1, m.t * 6); g.strokeStyle = m.head ? '#ff3b24' : '#fff'; g.lineWidth = m.head ? 4 : 2.5; g.lineCap = 'round'; g.beginPath()
+    for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { g.moveTo(m.x + a * 5, m.y + b * 5); g.lineTo(m.x + a * r * 0.8, m.y + b * r * 0.8) }
+    g.stroke(); g.globalAlpha = 1
+  }
+
   drawGun() {
-    const g = this.g, pic = this.pics[GUNS[this.gun].img], [bx, by] = this.base(), h = (158 + this.gun * 10) * this.Z, w = h * pic.width / pic.height, axis = 0.64
+    const g = this.g, pic = this.pics[GUNS[this.gun].img], [bx, by] = this.base(), h = (GUNS[this.gun].snipe ? 214 : 158 + this.gun * 10) * this.Z, w = h * pic.width / pic.height, axis = 0.64
     g.fillStyle = '#1a0a0a8c'; g.beginPath(); g.ellipse(bx, this.H - 3, w * 0.62, 13 * this.Z, 0, 0, TAU); g.fill()
     g.save(); g.translate(bx, by); g.rotate(this.angle + Math.PI / 2); g.translate(0, this.kick * 11 * this.Z)
     g.drawImage(pic, 0, 0, pic.width, pic.height * 0.73, -w / 2, -h * axis, w, h * 0.73)
@@ -452,8 +502,9 @@ export class Game {
 
   bindInput() {
     const c = this.canvas
-    const aim = e => { const b = c.getBoundingClientRect(); if (!(this.locked > 0) && this.running) this.aimAt(e.clientX - b.left, e.clientY - b.top) }
+    const aim = e => { const b = c.getBoundingClientRect(); this.mouse = [e.clientX - b.left, e.clientY - b.top]; if (!(this.locked > 0) && this.running) this.aimAt(e.clientX - b.left, e.clientY - b.top) }
     c.addEventListener('pointermove', aim)
+    c.addEventListener('pointerleave', () => { this.mouse = null })
     c.addEventListener('pointerdown', e => { aim(e); this.hold = true; this.fire(); try { c.setPointerCapture(e.pointerId) } catch { /* 旧浏览器没有也能玩 */ } })
     for (const t of ['pointerup', 'pointercancel', 'blur']) c.addEventListener(t, () => { this.hold = false })
     c.addEventListener('keydown', e => {
@@ -462,7 +513,7 @@ export class Game {
       if (k === 'arrowleft') this.angle = Math.max(0.16 - Math.PI, this.angle - 0.08)
       else if (k === 'arrowright') this.angle = Math.min(-0.16, this.angle + 0.08)
       else if (k === ' ') this.fire()
-      else if ('123'.includes(k)) this.pick(k - 1)
+      else if ('1234'.includes(k)) this.pick(k - 1)
       else if (k === 'p') this.pause()
       else if (skill) this.skill(skill)
       else return

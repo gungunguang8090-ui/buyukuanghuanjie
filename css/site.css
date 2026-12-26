@@ -73,7 +73,7 @@ a { color: var(--gold) }
 .play { max-width: 1360px; margin: auto; padding: 24px clamp(12px, 3vw, 40px) 72px }
 .stage { scroll-margin-top: 20px; position: relative; aspect-ratio: 16 / 9; max-height: calc(100svh - 96px); width: 100%; border-radius: 14px; overflow: hidden; background: var(--deep) url(../img/bg1.webp) center / cover; box-shadow: 0 0 0 3px #b9832f, 0 0 0 7px #5c130d, 0 24px 60px #02151a; user-select: none; -webkit-user-select: none }
 .stage.big { position: fixed; inset: 0; z-index: 50; max-height: none; height: 100dvh; aspect-ratio: auto; border-radius: 0; box-shadow: none }
-#sea { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; outline: 0 }
+#sea { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; outline: 0 }
 .keys { color: var(--soft); font-size: 14px; text-align: center; margin-top: 20px }
 
 .hud { position: absolute; inset: 0; pointer-events: none; font-variant-numeric: tabular-nums }
@@ -96,12 +96,14 @@ a { color: var(--gold) }
 .skills kbd { display: block; font: 12px/1 inherit; color: var(--gold) }
 .guns button { width: 62px; height: 78px; padding: 5px 0 3px; font-size: 13px; line-height: 1.2 }
 .guns img { height: 48px; margin: 0 auto }
+.guns button { position: relative } .guns i { position: absolute; top: 3px; right: 3px; font-style: normal; font-size: 12px; line-height: 1.4; padding: 0 3px; border-radius: 3px; background: var(--red); color: #fff }
 .guns [aria-pressed=true] { background: var(--red-dark); border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) }
 
 .cover { position: absolute; inset: 0; display: grid; place-items: center; background: #041b2099; padding: 12px; overflow: auto }
 .panel { width: min(680px, 100%); padding: 24px clamp(16px, 4vw, 40px) 22px; text-align: center; background: linear-gradient(#6d1811f2, #3a0c08f2); border: 2px solid #c9923b; border-radius: 16px; box-shadow: inset 0 0 0 5px #3a0c08, inset 0 0 0 6px #f6c66766 }
 .panel h2 { font-size: clamp(27px, 3.4vw, 40px); color: var(--gold) }
 .panel > p { margin: 6px 0 14px }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 16px } .stats div { padding: 8px 4px; background: #1f070599; border-radius: 8px } .stats dt { font-size: 13px; color: #f2cfae } .stats dd { margin: 0; font: 400 27px/1.2 Huanjie, "PingFang SC", sans-serif; color: var(--gold) }
 .panel .best { margin: 12px 0 0; font-size: 14px; color: #f2cfae; min-height: 1.75em }
 .panel .rank { font-size: 72px; line-height: 1; margin: 0; color: #fff3c9; text-shadow: 0 4px 0 #a3271b, 0 0 26px #ffb84d }
 .pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px }
@@ -142,8 +144,8 @@ a { color: var(--gold) }
 .dex.royal .pic { height: 140px } .dex.royal img { max-height: 140px }
 
 .arms { display: grid; grid-template-columns: 1.7fr 1fr; gap: 56px; margin-top: 36px; align-items: end }
-.cannons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
-.cannons img { height: 250px; margin: 0 auto 16px; filter: drop-shadow(0 14px 18px #02151a) }
+.cannons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px }
+.cannons img { height: 250px; width: auto; margin: 0 auto 16px; filter: drop-shadow(0 14px 18px #02151a) }
 .cannons p, .powers dd { color: var(--soft); font-size: 15px }
 .powers div { padding: 18px 0; border-top: 1px solid var(--line) }
 .powers dt { font: 25px Huanjie, "PingFang SC", sans-serif; color: var(--gold) }
@@ -207,6 +209,8 @@ footer .brand { font-size: 26px; color: var(--gold) }
   .guide { columns: 1 }
 }
 @media (max-height: 480px) and (orientation: landscape) {
-  .skills, .guns { flex-direction: row } .panel { padding: 12px 20px } .pick img { aspect-ratio: 3 / 1 } .panel .rank { font-size: 44px }
+  .skills, .guns { flex-direction: row } .panel { padding: 12px 20px } .pick img { display: none } .pick button { padding-top: 6px } .pick { margin-bottom: 10px }
+  .panel .rank { position: absolute; left: 26px; top: 12px; font-size: 46px } .panel { position: relative } .panel h2 { font-size: 24px } .panel > p { margin: 2px 0 8px; font-size: 14px } .panel .best { margin: 6px 0 0 }
+  .stats { margin-bottom: 8px } .stats div { padding: 3px } .stats dd { font-size: 20px } .panel .btn { font-size: 19px; padding: 7px 22px 8px }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto } .slogan, .hero .art, .drift::before { animation: none } .drift i { display: none } }
