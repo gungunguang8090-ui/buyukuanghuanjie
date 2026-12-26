@@ -77,7 +77,7 @@ async function copy(text) {
   return ok
 }
 
-function toStage() { $('play').scrollIntoView({ block: 'start' }) }
+function toStage() { $('stage').scrollIntoView({ block: 'start' }) }
 
 function drawDex() {
   $('found').textContent = `已捕到 ${found.size} / ${Object.keys(FISH).length}`

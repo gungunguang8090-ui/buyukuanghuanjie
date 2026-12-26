@@ -2,7 +2,7 @@
 
 **捕鱼狂欢节，狂欢不停歇！** 打开网页就能玩的捕鱼小游戏。原生 JavaScript 加 Canvas 2D，没有依赖，不用构建。
 
-**在线试玩：<https://buyukuanghuanjie.cn/>**
+**免费在线试玩，不用下载：<https://buyukuanghuanjie.cn/>**
 
 ![游戏主视觉](img/hero.webp)
 

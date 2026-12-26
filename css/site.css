@@ -28,6 +28,28 @@ a { color: var(--gold) }
 .hero { position: relative; height: min(100svh, 860px); min-height: 560px; overflow: hidden }
 .hero .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40% }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, var(--ink)) }
+/* 首屏动态：只动 transform 和 opacity，不加图片和脚本 */
+.hero .art { animation: sway 16s ease-in-out infinite alternate; transform-origin: 80% 50% }
+@keyframes sway { to { transform: scale(1.035) translateY(-6px) } }
+.drift { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+.drift::before { content: ""; position: absolute; inset: -20% 40% 0 -10%; background: repeating-linear-gradient(108deg, transparent 0 70px, #bff5e414 100px 130px, transparent 170px 210px); animation: rays 9s ease-in-out infinite alternate }
+@keyframes rays { from { opacity: .35; transform: translateX(-30px) } to { transform: translateX(40px) } }
+.drift i { position: absolute; bottom: -40px; left: 6%; width: 14px; height: 14px; border-radius: 50%; border: 1px solid #ffffff8c; background: radial-gradient(circle at 32% 30%, #ffffffb0 0 12%, #ffffff14 40%); animation: rise 11s linear infinite }
+.drift i:nth-child(2) { left: 14%; width: 8px; height: 8px; animation-duration: 14s; animation-delay: -4s }
+.drift i:nth-child(3) { left: 23%; width: 20px; height: 20px; animation-duration: 17s; animation-delay: -9s }
+.drift i:nth-child(4) { left: 31%; width: 10px; height: 10px; animation-duration: 12s; animation-delay: -7s }
+.drift i:nth-child(5) { left: 40%; width: 7px; height: 7px; animation-duration: 9s; animation-delay: -2s }
+.drift i:nth-child(6) { left: 47%; width: 16px; height: 16px; animation-duration: 15s; animation-delay: -12s }
+.drift i:nth-child(7) { left: 55%; width: 9px; height: 9px; animation-duration: 13s; animation-delay: -5s }
+.drift i:nth-child(8) { left: 63%; width: 12px; height: 12px; animation-duration: 10s; animation-delay: -8s }
+.drift i:nth-child(9) { left: 72%; width: 22px; height: 22px; animation-duration: 18s; animation-delay: -3s }
+.drift i:nth-child(10) { left: 80%; width: 8px; height: 8px; animation-duration: 11s; animation-delay: -6s }
+.drift i:nth-child(11) { left: 88%; width: 14px; height: 14px; animation-duration: 16s; animation-delay: -10s }
+.drift i:nth-child(12) { left: 95%; width: 10px; height: 10px; animation-duration: 12s; animation-delay: -1s }
+@keyframes rise { 50% { transform: translate(18px, -55vh) } to { transform: translate(-6px, -110vh); opacity: 0 } }
+.play h2 { font-size: clamp(34px, 4.4vw, 56px); color: var(--gold); text-align: center }
+.play .sub { margin: 6px auto 26px; text-align: center }
+.play .panel h2 { font-size: clamp(27px, 3.4vw, 40px) }
 .intro { position: relative; z-index: 1; height: 100%; max-width: 1280px; margin: auto; padding: 64px clamp(20px, 4vw, 56px) 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start }
 .intro h1 { font-size: clamp(56px, 7.9vw, 118px); line-height: 1; background: linear-gradient(#fff6d2 20%, #f6c667 55%, #d98a24); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 0 #7a1b12) drop-shadow(0 10px 22px #02151a); padding: .06em .08em .1em 0 }
 .slogan { font: 400 clamp(30px, 3.6vw, 52px)/1.2 Huanjie, "PingFang SC", sans-serif; color: #fff3d0; text-shadow: 0 3px 0 #8d1d16, 0 0 18px #02151a; transform-origin: 0 50%; animation: shout 1.6s ease-in-out infinite }
@@ -37,7 +59,7 @@ a { color: var(--gold) }
 .facts { margin-top: 22px; color: var(--soft); font-size: 15px }
 
 .play { max-width: 1360px; margin: auto; padding: 24px clamp(12px, 3vw, 40px) 72px }
-.stage { position: relative; aspect-ratio: 16 / 9; max-height: calc(100svh - 96px); width: 100%; border-radius: 14px; overflow: hidden; background: var(--deep) url(../img/bg1.webp) center / cover; box-shadow: 0 0 0 3px #b9832f, 0 0 0 7px #5c130d, 0 24px 60px #02151a; user-select: none; -webkit-user-select: none }
+.stage { scroll-margin-top: 20px; position: relative; aspect-ratio: 16 / 9; max-height: calc(100svh - 96px); width: 100%; border-radius: 14px; overflow: hidden; background: var(--deep) url(../img/bg1.webp) center / cover; box-shadow: 0 0 0 3px #b9832f, 0 0 0 7px #5c130d, 0 24px 60px #02151a; user-select: none; -webkit-user-select: none }
 .stage.big { position: fixed; inset: 0; z-index: 50; max-height: none; height: 100dvh; aspect-ratio: auto; border-radius: 0; box-shadow: none }
 #sea { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; outline: 0 }
 .keys { color: var(--soft); font-size: 14px; text-align: center; margin-top: 20px }
@@ -173,4 +195,4 @@ footer .brand { font-size: 26px; color: var(--gold) }
 @media (max-height: 480px) and (orientation: landscape) {
   .skills, .guns { flex-direction: row } .panel { padding: 12px 20px } .pick img { aspect-ratio: 3 / 1 } .panel .rank { font-size: 44px }
 }
-@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto } .slogan { animation: none } }
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto } .slogan, .hero .art, .drift::before { animation: none } .drift i { display: none } }

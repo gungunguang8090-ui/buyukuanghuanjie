@@ -3,36 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>捕鱼狂欢节官网 - 打开网页就能玩的捕鱼游戏</title>
-<meta name="description" content="捕鱼狂欢节是一款免费的网页捕鱼小游戏，不用下载和注册。三片海域、三条鱼王、三门炮台，两分钟一局，附鱼类图鉴和打鱼王攻略。">
+<title>捕鱼狂欢节官网 - 免费试玩的网页捕鱼游戏，打开就能玩</title>
+<meta name="description" content="捕鱼狂欢节官网，网页捕鱼游戏免费试玩，不用下载和注册，不限次数。三片海域、三条鱼王，两分钟一局，附鱼类图鉴和打鱼王攻略。">
 <link rel="canonical" href="https://buyukuanghuanjie.cn/">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/huanjie.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <meta property="og:title" content="捕鱼狂欢节">
-<meta property="og:description" content="三片海域、三条鱼王，两分钟一局的网页捕鱼游戏。">
+<meta property="og:description" content="免费试玩，不用下载。三片海域、三条鱼王，两分钟一局。">
 <meta property="og:image" content="https://buyukuanghuanjie.cn/img/hero.webp">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#top"><img src="img/icon.png" alt="" width="36" height="36">捕鱼狂欢节</a>
   <nav aria-label="主导航"><a href="#seas">海域</a><a href="#fish">图鉴</a><a href="#arms">炮台</a><a href="#guide">攻略</a><a href="#shout">口号</a><a href="#faq">问答</a></nav>
-  <button class="btn small" data-play>开始游戏</button>
+  <button class="btn small" data-play>免费试玩</button>
 </header>
 
 <main id="top">
 <section class="hero">
   <img class="art" src="img/hero.webp" alt="赤金狮龙冲出珊瑚拱门，红金炮台撒出发光的渔网" width="1536" height="1024" fetchpriority="high">
+  <div class="drift" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="intro">
     <h1>捕鱼狂欢节</h1>
     <p class="slogan">狂欢不停歇！</p>
     <p class="lead">海底挂起了灯笼，鱼王也来赴宴。两分钟一局，打开网页就能下网。</p>
-    <div class="acts"><button class="btn" data-play>立即开玩</button><a class="btn ghost" href="#guide">先看攻略</a></div>
-    <p class="facts">免费，不用下载，不用注册，手机和电脑都能玩</p>
+    <div class="acts"><button class="btn" data-play>立即免费试玩</button><a class="btn ghost" href="#guide">先看攻略</a></div>
+    <p class="facts">不用下载，不用注册，试玩不限次数，手机和电脑都能玩</p>
   </div>
 </section>
 
-<section class="play" id="play" aria-label="游戏区">
+<section class="play" id="play">
+  <h2>免费试玩</h2>
+  <p class="sub">三片海域全部开放，点开就能试玩，玩多少局都免费。</p>
   <div class="stage" id="stage">
     <canvas id="sea" tabindex="0" aria-label="捕鱼游戏画面，移动指针瞄准，按住开炮"></canvas>
     <div class="hud" id="hud" hidden>
@@ -61,9 +64,9 @@
   <h2>三片海域，三条鱼王</h2>
   <p class="sub">每片海的鱼群不同，守在里面的鱼王也不同。血越厚，奖得越多。</p>
   <div class="seas" id="seaList">
-    <article><img class="view" src="img/bg1.webp" alt="挂满灯笼的珊瑚湾" loading="lazy" width="1536" height="1024"><img class="king" src="img/king1.webp" alt="鱼王翡翠宝龟" loading="lazy"><div><h3>灯笼珊瑚湾</h3><p>水面最亮，鱼最好认。翡翠宝龟背着一壳金币慢慢走，第一次打鱼王就来这里。</p><button class="link" data-sea="0">进这片海</button></div></article>
-    <article><img class="view" src="img/bg2.webp" alt="沉在海底的旋转木马和摩天轮" loading="lazy" width="1536" height="1024"><img class="king" src="img/king2.webp" alt="鱼王赤金狮龙" loading="lazy"><div><h3>沉没游乐场</h3><p>旋转木马还亮着灯。赤金狮龙掉到半血会突然提速，留一个冰冻技能给它。</p><button class="link" data-sea="1">进这片海</button></div></article>
-    <article><img class="view" src="img/bg3.webp" alt="深海里灯火通明的龙宫" loading="lazy" width="1536" height="1024"><img class="king" src="img/king3.webp" alt="鱼王冰晶海龙" loading="lazy"><div><h3>夜宴龙宫</h3><p>全场最暗，大鱼最多。三条鱼王里，冰晶海龙血最厚、游得也最快，鱼潮里攒不够金币就拿不下它。</p><button class="link" data-sea="2">进这片海</button></div></article>
+    <article><img class="view" src="img/bg1.webp" alt="挂满灯笼的珊瑚湾" loading="lazy" width="1536" height="1024"><img class="king" src="img/king1.webp" alt="鱼王翡翠宝龟" loading="lazy"><div><h3>灯笼珊瑚湾</h3><p>水面最亮，鱼最好认。翡翠宝龟背着一壳金币慢慢走，第一次打鱼王就来这里。</p><button class="link" data-sea="0">试玩这片海</button></div></article>
+    <article><img class="view" src="img/bg2.webp" alt="沉在海底的旋转木马和摩天轮" loading="lazy" width="1536" height="1024"><img class="king" src="img/king2.webp" alt="鱼王赤金狮龙" loading="lazy"><div><h3>沉没游乐场</h3><p>旋转木马还亮着灯。赤金狮龙掉到半血会突然提速，留一个冰冻技能给它。</p><button class="link" data-sea="1">试玩这片海</button></div></article>
+    <article><img class="view" src="img/bg3.webp" alt="深海里灯火通明的龙宫" loading="lazy" width="1536" height="1024"><img class="king" src="img/king3.webp" alt="鱼王冰晶海龙" loading="lazy"><div><h3>夜宴龙宫</h3><p>全场最暗，大鱼最多。三条鱼王里，冰晶海龙血最厚、游得也最快，鱼潮里攒不够金币就拿不下它。</p><button class="link" data-sea="2">试玩这片海</button></div></article>
   </div>
 </section>
 
@@ -112,6 +115,8 @@
     <li><button>鱼在跑，我在捞，再来一局就睡觉！</button></li>
     <li><button>别人上班我摸鱼，我摸的是大鲨鱼！</button></li>
     <li><button>不用下，不用装，打开就能捕鱼王！</button></li>
+    <li><button>免费玩，免费捞，鱼王来了别想跑！</button></li>
+    <li><button>试玩一局不过瘾，再来一局才甘心！</button></li>
   </ul>
 </section>
 
@@ -119,7 +124,8 @@
   <h2>常见问题</h2>
   <div class="faq">
     <details open><summary>捕鱼狂欢节要下载吗？</summary><p>不用。它是网页游戏，浏览器打开就能玩，也没有安装包。看到同名的下载链接，请不要点。</p></details>
-    <details><summary>要花钱吗？金币能不能换钱？</summary><p>全程免费，没有充值入口。金币只是这一局的分数，不能提现，也不能兑换任何东西。</p></details>
+    <details><summary>怎么免费试玩？有次数限制吗？</summary><p>点页面上的「免费试玩」，选一片海就能开始，不用注册账号。三片海域都开放，试玩没有次数限制，也没有到期时间。</p></details>
+    <details><summary>试玩以后要花钱吗？金币能不能换钱？</summary><p>不用花钱，整个游戏都是免费的，没有充值入口。金币只是这一局的分数，不能提现，也不能兑换任何东西。</p></details>
     <details><summary>手机上能玩吗？</summary><p>能。竖屏可以直接玩，点「全屏」再把手机横过来，画面会更宽。</p></details>
     <details><summary>成绩和图鉴会保存吗？</summary><p>会存在你自己的浏览器里，不会上传。换设备或清除浏览数据以后要重新来过。</p></details>
     <details><summary>怎么拿到 S 评级？</summary><p>捕到鱼王，并且还剩 50 秒以上。剩 25 秒以上是 A，压线捕到是 B，没捕到是 C。</p></details>
@@ -130,7 +136,7 @@
 
 <footer>
   <p class="brand">捕鱼狂欢节</p>
-  <p>适度游戏，注意休息。本站没有充值、提现和下载服务。</p>
+  <p>适度游戏，注意休息。本站免费试玩，没有充值、提现和下载服务。</p>
 </footer>
 <script type="module" src="js/site.js"></script>
 </body>
